@@ -19,8 +19,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
+import { useSettings } from "@/lib/context/SettingsContext";
 
 const NavSidebar = ({ toggleSideBar, isOpen, session }) => {
+  const { openSettings } = useSettings();
+
   // Optional: prevent body scrolling when sidebar is open
   useEffect(() => {
     if (isOpen) {
@@ -211,16 +214,18 @@ const NavSidebar = ({ toggleSideBar, isOpen, session }) => {
             </li>
 
             <li className=" group">
-              <Link
-                href="/settings"
-                className="  flex justify-between items-center bg-black hover:bg-black-80  p-4 rounded-2xl transition-colors duration-300"
-                onClick={toggleSideBar}
+              <button
+                className="  flex justify-between items-center bg-black hover:bg-black-80  p-4 rounded-2xl transition-colors duration-300 w-full cursor-pointer"
+                onClick={() => {
+                  toggleSideBar();
+                  openSettings("appearance");
+                }}
               >
                 <div className=" flex gap-4 items-center">
                   <Settings className=" size-5 stroke-3 rotate-icon   " />
                   <span>Settings</span>
                 </div>
-              </Link>
+              </button>
             </li>
 
             {/* Divider Profile */}

@@ -26,10 +26,10 @@ export const metadata = {
 export default function Layout({ children }) {
   return (
     <html lang="en">
-      <Provider>
-        <body
-          className={`${josefin.className}  min-h-screen flex flex-col bg-slate-900 text-brand-50`}
-        >
+      <body
+        className={`${josefin.className}  min-h-screen flex flex-col bg-slate-900 text-brand-50`}
+      >
+        <Provider>
           <TodoMenuProvider>
             <CategoriesProvider>
               <Header />
@@ -47,8 +47,8 @@ export default function Layout({ children }) {
               />
             </CategoriesProvider>
           </TodoMenuProvider>
-        </body>
-      </Provider>
+        </Provider>
+      </body>
     </html>
   );
 }

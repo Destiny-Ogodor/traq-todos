@@ -64,7 +64,7 @@ const Page = () => {
         {editingCategory && (
           <div className="fixed inset-0 flex items-center justify-center bg-black/20 backdrop-blur-sm z-50">
             <div
-              className="relative bg-stone-800 py-14 rounded-2xl px-8 w-[90%] md:w-[40%]"
+              className="relative bg-grey-800 py-14 rounded-2xl px-8 w-[90%] md:w-[40%]"
               ref={modalRef}
             >
               <button
